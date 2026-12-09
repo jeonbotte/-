@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ko" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>전현규 심리상담</title>
+  <meta name="description" content="당신은 혼자가 아닙니다. 열린 마음으로 당신과 함께 합니다." />
+
+  <!-- Pretendard & Noto Serif KR 폰트 로드 -->
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            night: '#0E1A2B',
+            'night-deep': '#08101C',
+            'moon-gold': '#E6D5B8',
+            ivory: '#FAF8F5',
+            'sage-deep': '#2F483B',
+            'sage-mid': '#3E5E4E',
+            'sage-light': '#EAF0EC',
+            'slate-deep': '#1E293B',
+            sand: '#E7E2D8',
+            'sand-dark': '#857869',
+            charcoal: '#242726',
+            'charcoal-soft': '#525755',
+          },
+          fontFamily: {
+            sans: ['Pretendard', '-apple-system', 'BlinkMacSystemFont', 'system-ui', 'Roboto', 'sans-serif'],
+            serif: ['"Noto Serif KR"', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #242726;
+      word-break: keep-all;
+      overflow-x: hidden;
+    }
+
+    /* 스크롤 페이드인 애니메이션 */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1), transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* 탭 전환 애니메이션 */
+    .tab-panel {
+      animation: fadeIn 0.4s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 내비게이션 바 스크롤 상태 전환 */
+    #navbar {
+      background-color: transparent;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    #navbar.scrolled {
+      background-color: rgba(250, 248, 245, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid #E7E2D8;
+      box-shadow: 0 4px 20px rgba(14, 26, 43, 0.04);
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-sage-deep selection:text-ivory">
+
+  <!-- ==================== 상단 고정 내비게이션 바 ==================== -->
+  <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <!-- 브랜드 로고 -->
+      <a href="#hero" class="flex items-center gap-2.5 group">
+      <div class="flex flex-col">
+          <span id="nav-logo-title" class="font-serif text-base sm:text-lg font-semibold text-white tracking-tight leading-none transition-colors">
+            전현규<span id="nav-logo-sub" class="text-moon-gold/80 font-normal text-sm ml-1 transition-colors">(물결)</span>
+          </span>
+          <span id="nav-logo-desc" class="text-[10px] sm:text-[11px] text-white/70 tracking-wider mt-0.5 transition-colors">
+            PSYCHOLOGICAL COUNSELING
+          </span>
+        </div>
+      </a>
+
+      <!-- 데스크톱 메뉴 -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="#about" class="nav-link text-white/85 hover:text-moon-gold transition-colors py-2">상담사 소개</a>
+        <a href="#approach" class="nav-link text-white/85 hover:text-moon-gold transition-colors py-2">전문 분야</a>
+        <a href="#guide" class="nav-link text-white/85 hover:text-moon-gold transition-colors py-2">상담 안내</a>
+        <a href="#apply" id="nav-cta" class="px-5 py-2.5 rounded-full bg-moon-gold text-night font-semibold hover:bg-white transition-all shadow-sm">
+          상담 신청하기
+        </a>
+      </nav>
+
+      <!-- 모바일 햄버거 버튼 -->
+      <button id="mobile-menu-btn" type="button" aria-label="메뉴 열기" class="md:hidden p-2.5 rounded-xl text-white hover:bg-white/10 transition-colors">
+        <i data-lucide="menu" class="w-6 h-6"></i>
+      </button>
+    </div>
+
+    <!-- 모바일 드롭다운 메뉴 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-ivory/95 backdrop-blur-md border-b border-sand px-6 py-5 space-y-3 shadow-xl">
+      <a href="#about" class="mobile-nav-link block py-2.5 text-base font-medium text-charcoal hover:text-sage-deep border-b border-sand/60">상담사 소개</a>
+      <a href="#approach" class="mobile-nav-link block py-2.5 text-base font-medium text-charcoal hover:text-sage-deep border-b border-sand/60">전문 분야 (ACT · 게슈탈트 · IFS)</a>
+      <a href="#guide" class="mobile-nav-link block py-2.5 text-base font-medium text-charcoal hover:text-sage-deep border-b border-sand/60">상담 안내 및 절차</a>
+      <a href="#apply" class="mobile-nav-link block mt-3 py-3 text-center rounded-xl bg-sage-deep text-ivory font-medium hover:bg-sage-mid transition-colors">
+        상담 신청하기
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <!-- ==================== 1. 메인 배너 (윤슬 바다 배경 이미지) ==================== -->
+    <section id="hero" class="relative min-h-[92vh] sm:min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-b from-night-deep via-night to-slate-900">
+      <!-- 풀블리드 배경 이미지 (윤슬) -->
+      <img
+        id="hero-bg-img"
+        src="pexels-rahimegul-40174580.jpg"
+        alt="햇빛과 달빛이 반짝이는 잔잔한 바다 윤슬"
+        class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01] transition-opacity duration-500"
+      />
+
+      <!-- 윤슬의 반짝임을 살리면서 흰색 텍스트 가독성을 높이는 다크 슬레이트 반투명 그라데이션 오버레이 -->
+      <div class="pointer-events-none absolute inset-0 bg-gradient-to-b from-slate-950/65 via-slate-900/45 to-slate-950/75"></div>
+
+      <!-- 미리보기 전용: 로컬 이미지가 로드되지 않았을 때만 표시되는 배경 사진 선택 버튼 -->
+      <div id="hero-upload-helper" class="hidden absolute bottom-6 right-5 sm:right-8 z-20">
+        <label class="cursor-pointer inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-night/80 hover:bg-night text-moon-gold border border-moon-gold/40 backdrop-blur-md text-xs font-medium shadow-lg transition-all">
+          <i data-lucide="image-plus" class="w-4 h-4"></i>
+          <span>윤슬 배경 사진 불러오기 (미리보기용)</span>
+          <input type="file" id="hero-file-input" accept="image/*" class="hidden" />
+        </label>
+      </div>
+
+      <!-- 메인 콘텐츠 -->
+      <div class="relative z-10 max-w-4xl mx-auto px-5 sm:px-8 text-center pt-20 pb-16">
+        <!-- 상단 배지 -->
+        <div class="reveal inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 backdrop-blur-sm border border-moon-gold/30 text-moon-gold text-xs sm:text-sm font-medium mb-8">
+          <span class="w-1.5 h-1.5 rounded-full bg-moon-gold animate-pulse"></span>
+          한국상담심리학회 상담심리사 1급 수퍼바이저
+        </div>
+
+        <!-- 메인 카피 (명조체) -->
+        <h1 class="reveal font-serif text-3xl sm:text-5xl lg:text-[54px] font-medium text-[#F5E8D0] leading-[1.42] sm:leading-[1.38] tracking-tight mb-7 drop-shadow-[0_2px_14px_rgba(8,16,28,0.6)]">
+          당신은 혼자가 아닙니다.<br />
+          열린 마음으로 당신과 함께 합니다.
+        </h1>
+
+        <!-- 서브 카피 -->
+        <p class="reveal text-sm sm:text-base lg:text-lg text-white/80 leading-relaxed max-w-2xl mx-auto mb-11 font-light">
+          수용전념치료(ACT) · 게슈탈트 · 내면가족체계(IFS) · 긍정심리학의 통합적 심리상담
+        </p>
+
+        <!-- CTA 버튼 -->
+        <div class="reveal flex flex-col sm:flex-row items-stretch sm:items-center justify-center gap-3.5 sm:gap-4 max-w-md sm:max-w-none mx-auto">
+          <a href="#apply" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-moon-gold text-night text-sm sm:text-base font-semibold hover:bg-white transition-all shadow-lg hover:shadow-xl">
+            상담 신청하기
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </a>
+          <a href="#about" class="inline-flex items-center justify-center gap-2 px-8 py-4 rounded-full bg-white/10 backdrop-blur-sm text-white border border-white/25 text-sm sm:text-base font-medium hover:bg-white/20 transition-all">
+            상담사 소개 보기
+          </a>
+        </div>
+      </div>
+
+      <!-- 하단 스크롤 유도 아이콘 -->
+      <a href="#about" aria-label="아래로 스크롤" class="absolute bottom-7 left-1/2 -translate-x-1/2 z-10 text-white/50 hover:text-moon-gold transition-colors animate-bounce">
+        <i data-lucide="chevron-down" class="w-6 h-6"></i>
+      </a>
+    </section>
+
+    <!-- ==================== 2. 상담사 소개 (About Section) ==================== -->
+    <section id="about" class="py-20 sm:py-28 bg-ivory">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-start">
+          <!-- 좌측 컬럼: 프로필 이미지 프레임 (4:5 비율) -->
+          <div class="reveal lg:col-span-5 lg:sticky lg:top-28">
+            <div class="relative aspect-[4/5] w-full max-w-md mx-auto rounded-3xl overflow-hidden bg-sage-light/60 border border-sand shadow-lg">
+              <img
+                id="profile-img"
+                src="634811BD-7D70-4E45-93DD-098C7F2680F7.PNG"
+                alt="전현규(진솔) 상담심리사 프로필 사진"
+                class="w-full h-full object-cover object-top"
+              />
+
+              <!-- 미리보기 전용: 로컬 프로필 이미지가 로드되지 않았을 때만 표시되는 안내 오버레이 -->
+              <div id="profile-upload-helper" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center bg-ivory/95">
+                <div class="w-14 h-14 rounded-full bg-sage-light text-sage-deep flex items-center justify-center mb-4">
+                  <i data-lucide="user-round" class="w-7 h-7"></i>
+                </div>
+                <p class="font-serif text-base font-semibold text-charcoal mb-1.5">프로필 사진 미리보기</p>
+                <p class="text-xs text-charcoal-soft leading-relaxed mb-5 max-w-[220px]">
+                  미리보기 창에서는 첨부 파일이 자동 연동되지 않습니다. 아래 버튼으로 사진을 선택해 바로 확인해 보세요.
+                </p>
+                <label class="cursor-pointer inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-sage-deep hover:bg-sage-mid text-ivory text-xs font-medium shadow-sm transition-colors">
+                  <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                  <span>프로필 사진 불러오기</span>
+                  <input type="file" id="profile-file-input" accept="image/*" class="hidden" />
+                </label>
+              </div>
+            </div>
+
+            <!-- 사진 하단 캡션 -->
+            <div class="mt-4 text-center">
+              <p class="font-serif text-base font-medium text-charcoal">전현규(물결)</p>
+              <p class="text-xs text-sand-dark mt-0.5">심리상담 전문가</p>
+            </div>
+          </div>
+
+          <!-- 우측 컬럼: 따뜻한 소개 + 학력/자격/경력 -->
+          <div class="reveal lg:col-span-7 space-y-10">
+            <!-- 인삿말 -->
+            <div>
+              <p class="text-xs sm:text-sm font-semibold tracking-widest text-sand-dark uppercase mb-3">ABOUT COUNSELOR</p>
+              <h2 class="font-serif text-2xl sm:text-3xl lg:text-[34px] font-medium text-charcoal leading-snug mb-6">
+                당신의 삶을 깊이 이해하는<br />
+                진솔한 상담사, 전현규입니다
+              </h2>
+              <div class="space-y-4 text-base text-charcoal-soft leading-relaxed">
+                <p>
+                  카피라이터와 마케터, 여행작가, 1인 출판사 등 다양한 삶의 현장을 직접 경험하고 심리상담의 길에 들어섰습니다.</p>
+                <p>
+                  상담에서 마주하는 내담자는 고쳐야 할 대상이 아닌, 스스로의 삶을 이끌어가는
+                  <strong class="font-semibold text-sage-deep">'온전한 존재'</strong>입니다.</p>
+                <p>
+                  일상의 회복과 몸·마음의 통합적 치유를 통해, 지금의 아픔을 지나 나다운 삶으로 나아가는 여정을 열린 마음으로 함께 하겠습니다.
+                </p>
+              </div>
+            </div>
+
+            <!-- 상세 약력 카드 3종 -->
+            <div class="space-y-5">
+              <!-- 학력 (Education) -->
+              <div class="bg-white rounded-2xl p-6 sm:p-7 border border-sand">
+                <div class="flex items-center gap-2.5 mb-4">
+                  <div class="w-8 h-8 rounded-lg bg-sage-light text-sage-deep flex items-center justify-center">
+                    <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="font-serif text-lg font-semibold text-charcoal">학력</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm sm:text-[15px] text-charcoal-soft">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sage-deep mt-2 shrink-0"></span>
+                    <span class="font-medium text-charcoal">중앙대학교 심리학과 학사졸업</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sage-deep mt-2 shrink-0"></span>
+                    <span class="font-medium text-charcoal">서강대학교 교육대학원 상담심리전공 석사졸업</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sage-deep mt-2 shrink-0"></span>
+                    <span class="font-medium text-charcoal">서울불교대학원대학교 상담심리학과 자아초월상담학전공 박사과정</span>
+                  </li>
+                </ul>
+              </div>
+
+              <!-- 자격 및 주요 경력 -->
+              <div class="bg-white rounded-2xl p-6 sm:p-7 border border-sand">
+                <div class="flex items-center gap-2.5 mb-4">
+                  <div class="w-8 h-8 rounded-lg bg-sage-light text-sage-deep flex items-center justify-center">
+                    <i data-lucide="award" class="w-4 h-4"></i>
+                  </div>
+                  <h3 class="font-serif text-lg font-semibold text-charcoal">자격 및 주요 경력</h3>
+                </div>
+                <ul class="space-y-2.5 text-sm sm:text-[15px] text-charcoal-soft">
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sage-deep mt-2 shrink-0"></span>
+                    <span class="font-medium text-charcoal">상담심리사 1급(한국상담심리학회 · 수퍼바이저), 청소년상담사 2급(성평등가족부)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sage-deep mt-2 shrink-0"></span>
+                    <span>마음소리 심리상담센터 · 위안 심리상담센터(정신과 부설) 등에서 성인 및 청소년, 커플 심리상담</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sand-dark mt-2 shrink-0"></span>
+                    <span>수용전념치료(ACT) 익스턴 1기 수료(문현미 선생님)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sand-dark mt-2 shrink-0"></span>
+                    <span>게슈탈트 심리치료 인턴 및 레지던트 수련(유계식 선생님)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sand-dark mt-2 shrink-0"></span>
+                    <span>성(性)상담 전문가 양성과정 수료(서울시립 청소년성문화센터)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sand-dark mt-2 shrink-0"></span>
+                    <span>하트스마일 명상(기본 · 심화과정) 수료(KAIST 명상과학연구소)</span>
+                  </li>
+                  <li class="flex items-start gap-2.5">
+                    <span class="w-1.5 h-1.5 rounded-full bg-sand-dark mt-2 shrink-0"></span>
+                    <span>위빠사나 명상, MBSR(Mindfulness-Based Stress Reduction), 트숨(Transpersonal Breathwork) 등 명상 및 자아초월 기반 수련</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. 전문 분야 (ACT / 게슈탈트 / IFS) ==================== -->
+    <section id="approach" class="py-20 sm:py-28 bg-white border-y border-sand">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- 섹션 헤더 -->
+        <div class="reveal max-w-3xl mb-12 sm:mb-14">
+          <p class="text-xs sm:text-sm font-semibold tracking-widest text-sand-dark uppercase mb-3">SPECIALIZED APPROACHES</p>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-charcoal leading-snug mb-4">
+            마음과 몸을 함께 돌보는 통합 심리상담
+          </h2>
+          <p class="text-base text-charcoal-soft leading-relaxed">
+            내담자 한 분 한 분의 고유한 속도와 결에 맞추어, 근거 기반의 심리치료 기법들을 유연하게 통합합니다.
+          </p>
+        </div>
+
+        <!-- 인터랙티브 탭 스위처 -->
+        <div class="reveal bg-ivory rounded-3xl border border-sand p-5 sm:p-8 lg:p-10 mb-16 sm:mb-20">
+          <!-- 탭 버튼 -->
+          <div class="flex flex-wrap gap-2.5 sm:gap-3 border-b border-sand pb-5 mb-7" role="tablist" aria-label="전문 상담 접근법">
+            <button type="button" role="tab" aria-selected="true" data-tab="act" class="approach-tab px-5 py-3 rounded-full text-sm sm:text-base font-medium transition-all bg-sage-deep text-ivory shadow-sm">
+              수용전념치료 (ACT)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="gestalt" class="approach-tab px-5 py-3 rounded-full text-sm sm:text-base font-medium transition-all bg-white text-charcoal-soft border border-sand hover:border-sage-deep/40">
+              게슈탈트치료 (몸-마음 통합)
+            </button>
+            <button type="button" role="tab" aria-selected="false" data-tab="ifs" class="approach-tab px-5 py-3 rounded-full text-sm sm:text-base font-medium transition-all bg-white text-charcoal-soft border border-sand hover:border-sage-deep/40">
+              내면가족체계치료 (IFS)
+            </button>
+          </div>
+
+          <!-- 탭 패널 1: ACT -->
+          <div id="panel-act" class="tab-panel grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <span class="inline-block text-xs font-semibold tracking-wider text-sage-deep bg-sage-light px-3 py-1 rounded-full">
+                Acceptance and Commitment Therapy
+              </span>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                고통을 회피하지 않고, 소중한 가치를 향해 나아가는 심리적 유연성
+              </h3>
+              <p class="text-charcoal-soft leading-relaxed text-base">
+                고통을 회피하기보다 있는 그대로 수용하고, 자신이 진정으로 소중히 여기는 가치를 향해 나아가는
+                <strong class="text-charcoal font-medium">심리적 유연성</strong>을 키웁니다.
+                불안과 우울을 없애려 애쓰다 멈춰버린 일상에 다시 건강한 움직임을 만들어 갑니다.
+              </p>
+            </div>
+            <div class="lg:col-span-4 bg-white rounded-2xl p-6 border border-sand">
+              <p class="text-xs font-semibold text-sand-dark uppercase tracking-wider mb-3">핵심 과정</p>
+              <ul class="space-y-2.5 text-sm text-charcoal">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sage-deep"></i> 생각과 거리두기 (인지적 탈융합)</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sage-deep"></i> 감정의 있는 그대로의 수용</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sage-deep"></i> 삶의 가치 명료화 및 전념 행동</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 탭 패널 2: 게슈탈트치료 (몸-마음 통합) -->
+          <div id="panel-gestalt" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <span class="inline-block text-xs font-semibold tracking-wider text-sage-deep bg-sage-light px-3 py-1 rounded-full">
+                Gestalt & Somatic Integration
+              </span>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                지금-여기의 신체 감각과 호흡으로 미해결 과제를 해소하는 통합 치유
+              </h3>
+              <p class="text-charcoal-soft leading-relaxed text-base">
+                지금-여기(Here & Now)의 신체 감각과 감정에 깨어있으며, 호흡과 알아차림을 통해 미해결 과제를 해소합니다.
+              </p>
+            </div>
+            <div class="lg:col-span-4 bg-white rounded-2xl p-6 border border-sand">
+              <p class="text-xs font-semibold text-sand-dark uppercase tracking-wider mb-3">핵심 과정</p>
+              <ul class="space-y-2.5 text-sm text-charcoal">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sage-deep"></i> 지금-여기(Here & Now)의 알아차림</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sage-deep"></i> 호흡과 신체 감각 기반의 안전한 해소</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sage-deep"></i> 억압된 감정과 미해결 과제의 통합</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- 탭 패널 3: IFS -->
+          <div id="panel-ifs" class="tab-panel hidden grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8 space-y-4">
+              <span class="inline-block text-xs font-semibold tracking-wider text-sage-deep bg-sage-light px-3 py-1 rounded-full">
+                Internal Family Systems
+              </span>
+              <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal">
+                내 안의 모든 부분을 비판 없이 만나고, '참자기(Self)'로 통합하는 치유
+              </h3>
+              <p class="text-charcoal-soft leading-relaxed text-base">
+                내 안의 상처받은 부분과 방어하는 부분들을 비판 없이 만나고, 중심의
+                <strong class="text-charcoal font-medium">'참자기(Self)'</strong>로 내면을 통합하는 깊은 치유를 경험합니다.
+                스스로를 다그치거나 내적 갈등으로 지친 마음에 따뜻한 화해와 안정감을 회복합니다.
+              </p>
+            </div>
+            <div class="lg:col-span-4 bg-white rounded-2xl p-6 border border-sand">
+              <p class="text-xs font-semibold text-sand-dark uppercase tracking-wider mb-3">핵심 과정</p>
+              <ul class="space-y-2.5 text-sm text-charcoal">
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sage-deep"></i> 방어자·비판자 부분의 보호 의도 이해</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sage-deep"></i> 상처받은 내면의 부분 돌보기</li>
+                <li class="flex items-center gap-2"><i data-lucide="check" class="w-4 h-4 text-sage-deep"></i> 자비롭고 단단한 참자기(Self) 회복</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- 주요 상담 영역 4개 카드 -->
+        <div class="reveal">
+          <h3 class="font-serif text-xl sm:text-2xl font-medium text-charcoal mb-8">주요 상담영역</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            <!-- 카드 1 -->
+            <div class="bg-ivory rounded-2xl p-6 border border-sand hover:border-sage-deep/40 hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-xl bg-white text-sage-deep flex items-center justify-center mb-4 border border-sand">
+                <i data-lucide="cloud-sun" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-serif text-lg font-semibold text-charcoal mb-2">우울 · 불안 및 정서조절 어려움</h4>
+              <p class="text-sm text-charcoal-soft leading-relaxed">
+                깊은 무기력과 불안, 감정의 기복으로 흔들리는 마음을 안전하게 이해하고 일상의 안정감과 활력을 회복합니다.
+              </p>
+            </div>
+
+            <!-- 카드 2 -->
+            <div class="bg-ivory rounded-2xl p-6 border border-sand hover:border-sage-deep/40 hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-xl bg-white text-sage-deep flex items-center justify-center mb-4 border border-sand">
+                <i data-lucide="users" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-serif text-lg font-semibold text-charcoal mb-2">대인관계 어려움 및 갈등</h4>
+              <p class="text-sm text-charcoal-soft leading-relaxed">
+                반복되는 관계 패턴, 경계 설정의 어려움, 가족·연인·직장 내 갈등의 원인을 탐색하고 건강한 소통을 연습합니다.
+              </p>
+            </div>
+
+            <!-- 카드 3 -->
+            <div class="bg-ivory rounded-2xl p-6 border border-sand hover:border-sage-deep/40 hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-xl bg-white text-sage-deep flex items-center justify-center mb-4 border border-sand">
+                <i data-lucide="sprout" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-serif text-lg font-semibold text-charcoal mb-2">트라우마 회복과 외상 후 성장</h4>
+              <p class="text-sm text-charcoal-soft leading-relaxed">
+                과거의 아픈 기억과 상실의 슬픔을 안전하게 애도하며, 상처를 넘어선 내면의 성장을 함께 걷습니다.
+              </p>
+            </div>
+
+            <!-- 카드 4 -->
+            <div class="bg-ivory rounded-2xl p-6 border border-sand hover:border-sage-deep/40 hover:-translate-y-0.5 transition-all">
+              <div class="w-10 h-10 rounded-xl bg-white text-sage-deep flex items-center justify-center mb-4 border border-sand">
+                <i data-lucide="compass" class="w-5 h-5"></i>
+              </div>
+              <h4 class="font-serif text-lg font-semibold text-charcoal mb-2">자아성장과 삶의 방향성</h4>
+              <p class="text-sm text-charcoal-soft leading-relaxed">
+                삶의 전환기와 정체성 혼란 속에서 진정한 나를 깊이 이해하고, 나다운 삶의 가치와 방향을 세워갑니다.
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. 상담 안내 및 신청 ==================== -->
+    <section id="guide" class="py-20 sm:py-28 bg-ivory">
+      <div class="max-w-6xl mx-auto px-5 sm:px-8">
+        <!-- 섹션 헤더 -->
+        <div class="reveal max-w-3xl mb-12">
+          <p class="text-xs sm:text-sm font-semibold tracking-widest text-sand-dark uppercase mb-3">COUNSELING GUIDE</p>
+          <h2 class="font-serif text-2xl sm:text-3xl lg:text-4xl font-medium text-charcoal leading-snug">
+            상담 안내 및 신청
+          </h2>
+        </div>
+
+        <!-- 상담 정보 3개 카드 -->
+        <div class="reveal grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6 mb-14 sm:mb-16">
+          <!-- 진행 방식 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-sand">
+            <div class="w-10 h-10 rounded-xl bg-sage-light text-sage-deep flex items-center justify-center mb-4">
+              <i data-lucide="map-pin" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal mb-2.5">상담 진행 방식</h3>
+            <ul class="space-y-2 text-sm text-charcoal-soft leading-relaxed">
+              <li><strong class="text-charcoal font-medium">대면 상담:</strong> 서울 성북구(성신여대 인근) / 일산 · 파주 지역</li>
+              <li><strong class="text-charcoal font-medium">비대면 상담:</strong> Zoom 화상상담</li>
+            </ul>
+          </div>
+
+          <!-- 상담 시간 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-sand">
+            <div class="w-10 h-10 rounded-xl bg-sage-light text-sage-deep flex items-center justify-center mb-4">
+              <i data-lucide="clock" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal mb-2.5">상담 시간 및 주기</h3>
+            <ul class="space-y-2 text-sm text-charcoal-soft leading-relaxed">
+              <li><strong class="text-charcoal font-medium">1회기 50분</strong> 진행 (초기 상담 동일)</li>
+              <li>주 1회 정기 상담을 권장하며, 상황에 따라 격주 조율 가능</li>
+            </ul>
+          </div>
+
+          <!-- 신청 절차 -->
+          <div class="bg-white rounded-2xl p-6 sm:p-7 border border-sand">
+            <div class="w-10 h-10 rounded-xl bg-sage-light text-sage-deep flex items-center justify-center mb-4">
+              <i data-lucide="list-checks" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-serif text-lg font-semibold text-charcoal mb-2.5">신청 절차</h3>
+            <div class="flex items-center gap-2 text-sm text-charcoal font-medium mt-3 flex-wrap">
+              <span class="px-3 py-1 rounded-full bg-ivory border border-sand">1. 신청서 작성</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-sand-dark"></i>
+              <span class="px-3 py-1 rounded-full bg-ivory border border-sand">2. 일정 조율</span>
+              <i data-lucide="chevron-right" class="w-4 h-4 text-sand-dark"></i>
+              <span class="px-3 py-1 rounded-full bg-sage-light text-sage-deep">3. 초기 상담</span>
+            </div>
+            <p class="text-xs text-sand-dark mt-3">접수 후 24시간 이내에 문자 또는 이메일로 회신드립니다.</p>
+          </div>
+        </div>
+
+        <!-- 인터랙티브 상담 신청 폼 -->
+        <div id="apply" class="scroll-mt-24 reveal bg-white rounded-3xl p-7 sm:p-10 border border-sand shadow-sm max-w-4xl mx-auto">
+          <div class="mb-8">
+            <h3 class="font-serif text-xl sm:text-2xl font-semibold text-charcoal mb-2">상담 신청서 작성</h3>
+            <p class="text-sm text-charcoal-soft leading-relaxed">
+              혼자 감당하기 버거운 마음이나 궁금한 점을 편하게 남겨주세요. 모든 내용은 한국상담심리학회 윤리강령에 따라 철저히 비밀이 보장됩니다.
+            </p>
+          </div>
+
+          <form id="counseling-form" class="space-y-6" novalidate>
+            <!-- 이름/별칭 & 연락처 -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label for="name" class="block text-sm font-medium text-charcoal mb-1.5">
+                  이름 또는 별칭 <span class="text-sage-deep">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="name"
+                  name="name"
+                  required
+                  placeholder="예: 김지민 (또는 별칭)"
+                  class="w-full px-4 py-3 rounded-xl bg-ivory/60 border border-sand text-sm text-charcoal placeholder:text-sand-dark/60 focus:outline-none focus:bg-white focus:border-sage-deep focus:ring-2 focus:ring-sage-deep/15 transition-all"
+                />
+              </div>
+              <div>
+                <label for="contact" class="block text-sm font-medium text-charcoal mb-1.5">
+                  연락처 (휴대폰 또는 이메일) <span class="text-sage-deep">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="contact"
+                  name="contact"
+                  required
+                  placeholder="예: 010-0000-0000"
+                  class="w-full px-4 py-3 rounded-xl bg-ivory/60 border border-sand text-sm text-charcoal placeholder:text-sand-dark/60 focus:outline-none focus:bg-white focus:border-sage-deep focus:ring-2 focus:ring-sage-deep/15 transition-all"
+                />
+              </div>
+            </div>
+
+            <!-- 희망 상담 방식 -->
+            <div>
+              <label for="method" class="block text-sm font-medium text-charcoal mb-1.5">
+                희망 상담방식 <span class="text-sage-deep">*</span>
+              </label>
+              <select
+                id="method"
+                name="method"
+                required
+                class="w-full px-4 py-3 rounded-xl bg-ivory/60 border border-sand text-sm text-charcoal focus:outline-none focus:bg-white focus:border-sage-deep focus:ring-2 focus:ring-sage-deep/15 transition-all"
+              >
+                <option value="">희망하시는 상담방식을 선택해 주세요</option>
+                <option value="대면 상담 (서울 성북구 성신여대 인근)">대면 상담 (서울 성북구 성신여대 인근)</option>
+                <option value="대면 상담 (경기 일산 · 파주)">대면 상담 (경기 일산 · 파주)</option>
+                <option value="비대면 화상상담 (Zoom)">비대면 화상상담 (Zoom)</option>
+              </select>
+            </div>
+
+            <!-- 희망 분야 (복수 선택 체크박스) -->
+            <div>
+              <span class="block text-sm font-medium text-charcoal mb-2.5">
+                희망 상담 분야 <span class="text-xs font-normal text-sand-dark">(복수 선택 가능)</span>
+              </span>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
+                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-ivory/60 border border-sand cursor-pointer hover:border-sage-deep/40 transition-colors">
+                  <input type="checkbox" name="topics" value="대인관계 및 갈등" class="w-4 h-4 rounded accent-sage-deep" />
+                  <span class="text-sm text-charcoal">대인관계 및 갈등</span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-ivory/60 border border-sand cursor-pointer hover:border-sage-deep/40 transition-colors">
+                  <input type="checkbox" name="topics" value="트라우마와 상실 회복" class="w-4 h-4 rounded accent-sage-deep" />
+                  <span class="text-sm text-charcoal">트라우마와 상실 회복</span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-ivory/60 border border-sand cursor-pointer hover:border-sage-deep/40 transition-colors">
+                  <input type="checkbox" name="topics" value="우울 · 불안 · 무기력" class="w-4 h-4 rounded accent-sage-deep" />
+                  <span class="text-sm text-charcoal">우울 · 불안 · 무기력</span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-ivory/60 border border-sand cursor-pointer hover:border-sage-deep/40 transition-colors">
+                  <input type="checkbox" name="topics" value="자아성장과 삶의 방향성" class="w-4 h-4 rounded accent-sage-deep" />
+                  <span class="text-sm text-charcoal">자아성장과 삶의 방향성</span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-ivory/60 border border-sand cursor-pointer hover:border-sage-deep/40 transition-colors">
+                  <input type="checkbox" name="topics" value="수련생 슈퍼비전" class="w-4 h-4 rounded accent-sage-deep" />
+                  <span class="text-sm text-charcoal">상담 수련생 슈퍼비전</span>
+                </label>
+                <label class="flex items-center gap-2.5 px-3.5 py-2.5 rounded-xl bg-ivory/60 border border-sand cursor-pointer hover:border-sage-deep/40 transition-colors">
+                  <input type="checkbox" name="topics" value="기타 문의" class="w-4 h-4 rounded accent-sage-deep" />
+                  <span class="text-sm text-charcoal">기타 문의</span>
+                </label>
+              </div>
+            </div>
+
+            <!-- 간략한 고민 내용 -->
+            <div>
+              <label for="message" class="block text-sm font-medium text-charcoal mb-1.5">
+                간략한 고민 내용 및 희망 시간대
+              </label>
+              <textarea
+                id="message"
+                name="message"
+                rows="4"
+                placeholder="현재 겪고 계신 어려움이나 희망하시는 요일·시간대를 자유롭게 적어주세요."
+                class="w-full px-4 py-3 rounded-xl bg-ivory/60 border border-sand text-sm text-charcoal placeholder:text-sand-dark/60 focus:outline-none focus:bg-white focus:border-sage-deep focus:ring-2 focus:ring-sage-deep/15 transition-all resize-none"
+              ></textarea>
+            </div>
+
+            <!-- 개인정보 수집 및 이용 동의 -->
+            <div class="pt-1">
+              <label class="flex items-start gap-2.5 cursor-pointer">
+                <input type="checkbox" id="privacy-agree" required class="w-4 h-4 mt-0.5 rounded accent-sage-deep shrink-0" />
+                <span class="text-xs sm:text-sm text-charcoal-soft leading-relaxed">
+                  <strong class="text-charcoal font-medium">[필수] 개인정보 수집 및 이용에 동의합니다.</strong>
+                  입력하신 정보는 상담 일정 조율 및 안내 목적으로만 사용되며, 상담 종료 후 안전하게 파기됩니다.
+                </span>
+              </label>
+            </div>
+
+            <!-- 오류 메시지 표시 영역 -->
+            <p id="form-error" class="hidden text-sm text-red-700 bg-red-50 border border-red-200 rounded-xl px-4 py-3"></p>
+
+            <!-- 제출 버튼 -->
+            <button id="submit-btn" type="submit" class="w-full py-4 rounded-xl bg-sage-deep text-ivory text-sm sm:text-base font-medium hover:bg-sage-mid transition-all shadow-sm hover:shadow flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed">
+              <span id="submit-btn-text">상담 신청서 보내기</span>
+              <i data-lucide="send" class="w-4 h-4"></i>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== 5. 푸터 (Footer) ==================== -->
+  <footer class="bg-night text-ivory/90 py-14 sm:py-16">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8">
+      <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pb-10 border-b border-white/10">
+        <div>
+          <p class="font-serif text-lg sm:text-xl font-medium text-white mb-1.5">
+            심리상담 전문가 전현규(물결)
+          </p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="https://brunch.co.kr/@kindmind?tab=info" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition-colors">
+            <i data-lucide="pen-line" class="w-4 h-4 text-moon-gold"></i>
+            브런치스토리
+          </a>
+          <a href="https://blog.naver.com/openmind_now" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-medium transition-colors">
+            <i data-lucide="book-open" class="w-4 h-4 text-moon-gold"></i>
+            네이버블로그
+          </a>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-xs text-white/50">
+        <p>본 상담 공간은 한국상담심리학회 윤리강령을 철저히 준수하며, 내담자의 비밀보장을 최우선으로 합니다.</p>
+        <p>&copy; 2026 전현규. All rights reserved.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 접수 완료 모달 ==================== -->
+  <div id="success-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-night-deep/65 backdrop-blur-sm" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="bg-ivory rounded-3xl max-w-md w-full p-7 sm:p-8 shadow-2xl border border-sand text-center animate-[fadeIn_0.25s_ease-out]">
+      <div class="w-14 h-14 rounded-full bg-sage-light text-sage-deep flex items-center justify-center mx-auto mb-5">
+        <i data-lucide="check-circle-2" class="w-7 h-7"></i>
+      </div>
+      <h3 id="modal-title" class="font-serif text-xl font-semibold text-charcoal mb-2.5">
+        따뜻한 용기를 내어주셔서 감사합니다
+      </h3>
+      <p id="modal-summary" class="text-sm text-charcoal-soft leading-relaxed mb-6"></p>
+      <button id="close-modal-btn" type="button" class="w-full py-3.5 rounded-xl bg-sage-deep text-ivory text-sm font-medium hover:bg-sage-mid transition-colors">
+        확인
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== 인터랙션 스크립트 ==================== -->
+  <script>
+    // 1. Lucide 아이콘 초기화
+    lucide.createIcons();
+
+    // 1-1. 이미지 로드 실패(미리보기 샌드박스 환경) 시 대체 UI 표시 및 파일 선택 미리보기 지원
+    const heroBgImg = document.getElementById('hero-bg-img');
+    const heroUploadHelper = document.getElementById('hero-upload-helper');
+    const heroFileInput = document.getElementById('hero-file-input');
+
+    const profileImg = document.getElementById('profile-img');
+    const profileUploadHelper = document.getElementById('profile-upload-helper');
+    const profileFileInput = document.getElementById('profile-file-input');
+
+    function handleHeroImgError() {
+      heroBgImg.classList.add('opacity-0');
+      heroUploadHelper.classList.remove('hidden');
+    }
+
+    function handleProfileImgError() {
+      profileImg.classList.add('hidden');
+      profileUploadHelper.classList.remove('hidden');
+    }
+
+    heroBgImg.addEventListener('error', handleHeroImgError);
+    profileImg.addEventListener('error', handleProfileImgError);
+
+    // 이미 로드 실패 상태로 스크립트가 실행된 경우를 대비한 체크
+    if (heroBgImg.complete && heroBgImg.naturalWidth === 0) {
+      handleHeroImgError();
+    }
+    if (profileImg.complete && profileImg.naturalWidth === 0) {
+      handleProfileImgError();
+    }
+
+    heroFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      heroBgImg.src = objectUrl;
+      heroBgImg.classList.remove('opacity-0');
+      heroUploadHelper.classList.add('hidden');
+    });
+
+    profileFileInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      profileImg.src = objectUrl;
+      profileImg.classList.remove('hidden');
+      profileUploadHelper.classList.add('hidden');
+    });
+
+    // 2. 내비게이션 바 스크롤 전환 (투명/화이트 -> 아이보리/다크)
+    const navbar = document.getElementById('navbar');
+    const navLogoBadge = document.getElementById('nav-logo-badge');
+    const navLogoTitle = document.getElementById('nav-logo-title');
+    const navLogoSub = document.getElementById('nav-logo-sub');
+    const navLogoDesc = document.getElementById('nav-logo-desc');
+    const navLinks = document.querySelectorAll('.nav-link');
+    const navCta = document.getElementById('nav-cta');
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+
+    function updateNavbarStyle() {
+      const isScrolled = window.scrollY > 40;
+      if (isScrolled) {
+        navbar.classList.add('scrolled');
+        if (navLogoBadge) {
+          navLogoBadge.className = 'w-8 h-8 rounded-full bg-sage-deep text-ivory flex items-center justify-center font-serif text-sm font-semibold tracking-tighter transition-colors';
+        }
+        if (navLogoTitle) {
+          navLogoTitle.className = 'font-serif text-base sm:text-lg font-semibold text-charcoal tracking-tight leading-none transition-colors';
+        }
+        if (navLogoSub) {
+          navLogoSub.className = 'text-sand-dark font-normal text-sm ml-1 transition-colors';
+        }
+        if (navLogoDesc) {
+          navLogoDesc.className = 'text-[10px] sm:text-[11px] text-sand-dark tracking-wider mt-0.5 transition-colors';
+        }
+        navLinks.forEach((link) => {
+          link.className = 'nav-link text-charcoal-soft hover:text-sage-deep transition-colors py-2';
+        });
+        if (navCta) {
+          navCta.className = 'px-5 py-2.5 rounded-full bg-sage-deep text-ivory font-medium hover:bg-sage-mid transition-all shadow-sm';
+        }
+        if (mobileMenuBtn) {
+          mobileMenuBtn.className = 'md:hidden p-2.5 rounded-xl text-charcoal hover:bg-sand/50 transition-colors';
+        }
+      } else {
+        navbar.classList.remove('scrolled');
+        if (navLogoBadge) {
+          navLogoBadge.className = 'w-8 h-8 rounded-full bg-moon-gold/20 border border-moon-gold/50 text-moon-gold flex items-center justify-center font-serif text-sm font-semibold tracking-tighter transition-colors';
+        }
+        if (navLogoTitle) {
+          navLogoTitle.className = 'font-serif text-base sm:text-lg font-semibold text-white tracking-tight leading-none transition-colors';
+        }
+        if (navLogoSub) {
+          navLogoSub.className = 'text-moon-gold/80 font-normal text-sm ml-1 transition-colors';
+        }
+        if (navLogoDesc) {
+          navLogoDesc.className = 'text-[10px] sm:text-[11px] text-white/70 tracking-wider mt-0.5 transition-colors';
+        }
+        navLinks.forEach((link) => {
+          link.className = 'nav-link text-white/85 hover:text-moon-gold transition-colors py-2';
+        });
+        if (navCta) {
+          navCta.className = 'px-5 py-2.5 rounded-full bg-moon-gold text-night font-semibold hover:bg-white transition-all shadow-sm';
+        }
+        if (mobileMenuBtn) {
+          mobileMenuBtn.className = 'md:hidden p-2.5 rounded-xl text-white hover:bg-white/10 transition-colors';
+        }
+      }
+    }
+
+    window.addEventListener('scroll', updateNavbarStyle, { passive: true });
+    updateNavbarStyle();
+
+    // 4. 모바일 햄버거 메뉴 토글
+    const mobileMenu = document.getElementById('mobile-menu');
+    const mobileNavLinks = document.querySelectorAll('.mobile-nav-link');
+
+    mobileMenuBtn.addEventListener('click', () => {
+      mobileMenu.classList.toggle('hidden');
+    });
+
+    mobileNavLinks.forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+      });
+    });
+
+    // 5. 스크롤 페이드인 애니메이션 (요소가 화면에 보일 때 .visible 추가)
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('visible'));
+    }
+
+    // 6. 전문 분야 (ACT · 게슈탈트 · IFS) 탭 전환
+    const approachTabs = document.querySelectorAll('.approach-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    approachTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+
+        approachTabs.forEach((btn) => {
+          const isActive = btn === tab;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.className = isActive
+            ? 'approach-tab px-5 py-3 rounded-full text-sm sm:text-base font-medium transition-all bg-sage-deep text-ivory shadow-sm'
+            : 'approach-tab px-5 py-3 rounded-full text-sm sm:text-base font-medium transition-all bg-white text-charcoal-soft border border-sand hover:border-sage-deep/40';
+        });
+
+        tabPanels.forEach((panel) => {
+          if (panel.id === `panel-${target}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 7. 상담 신청 폼 유효성 검사 및 Formspree 실제 연동
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwlbpyae';
+
+    const form = document.getElementById('counseling-form');
+    const formError = document.getElementById('form-error');
+    const submitBtn = document.getElementById('submit-btn');
+    const submitBtnText = document.getElementById('submit-btn-text');
+    const successModal = document.getElementById('success-modal');
+    const modalSummary = document.getElementById('modal-summary');
+    const closeModalBtn = document.getElementById('close-modal-btn');
+
+    form.addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      const name = document.getElementById('name').value.trim();
+      const contact = document.getElementById('contact').value.trim();
+      const method = document.getElementById('method').value;
+      const message = document.getElementById('message').value.trim();
+      const privacyAgree = document.getElementById('privacy-agree').checked;
+      const checkedTopics = Array.from(document.querySelectorAll('input[name="topics"]:checked')).map((el) => el.value);
+
+      if (!name || !contact || !method) {
+        formError.textContent = '필수 항목(이름/별칭, 연락처, 희망 상담 방식)을 모두 입력해 주세요.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      if (!privacyAgree) {
+        formError.textContent = '개인정보 수집 및 이용에 동의해 주세요.';
+        formError.classList.remove('hidden');
+        return;
+      }
+
+      formError.classList.add('hidden');
+      submitBtn.disabled = true;
+      submitBtnText.textContent = '신청서를 전송하는 중...';
+
+      try {
+        // Formspree 주소로 실제 이메일 전송
+        if (FORMSPREE_ENDPOINT && FORMSPREE_ENDPOINT !== 'YOUR_FORMSPREE_URL') {
+          const response = await fetch(FORMSPREE_ENDPOINT, {
+            method: 'POST',
+            headers: {
+              'Content-Type': 'application/json',
+              'Accept': 'application/json',
+            },
+            body: JSON.stringify({
+              이름_별칭: name,
+              연락처: contact,
+              희망_상담방식: method,
+              희망_상담분야: checkedTopics.length > 0 ? checkedTopics.join(', ') : '선택 안 함',
+              고민내용_희망시간: message || '내용 없음',
+            }),
+          });
+
+          if (!response.ok) {
+            throw new Error('서버 응답 오류');
+          }
+        }
+
+        modalSummary.innerHTML = `<strong class="text-charcoal">${name}</strong>님의 <strong class="text-sage-deep">${method}</strong> 신청이 정상적으로 접수되었습니다. 남겨주신 연락처(${contact})로 24시간 이내에 정성껏 회신드리겠습니다.`;
+        successModal.classList.remove('hidden');
+        form.reset();
+      } catch (err) {
+        formError.textContent = '전송 중 일시적인 오류가 발생했습니다. 잠시 후 다시 시도해 주세요.';
+        formError.classList.remove('hidden');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtnText.textContent = '상담 신청서 보내기';
+      }
+    });
+
+    const closeModal = () => successModal.classList.add('hidden');
+    closeModalBtn.addEventListener('click', closeModal);
+    successModal.addEventListener('click', (e) => {
+      if (e.target === successModal) closeModal();
+    });
+  </script>
+</body>
+</html>
