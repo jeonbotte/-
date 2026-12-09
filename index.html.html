@@ -171,7 +171,7 @@
         </div>
 
         <!-- 메인 카피 (명조체) -->
-        <h1 class="reveal font-serif text-3xl sm:text-5xl lg:text-[54px] font-medium text-white leading-[1.42] sm:leading-[1.38] tracking-tight mb-7 drop-shadow-sm">
+        <h1 class="reveal font-serif text-3xl sm:text-5xl lg:text-[54px] font-medium text-[#F5E8D0] leading-[1.42] sm:leading-[1.38] tracking-tight mb-7 drop-shadow-[0_2px_14px_rgba(8,16,28,0.6)]">
           당신은 혼자가 아닙니다.<br />
           열린 마음으로 당신과 함께 합니다.
         </h1>
@@ -847,9 +847,54 @@
         mobileMenu.classList.add('hidden');
       });
     });
-    // 8. 상담 신청 폼 유효성 검사 및 Formspree 실제 연동
-    // ★ 아래 따옴표 안에 Formspree에서 발급받은 주소를 넣어주세요 (예: https://formspree.io/f/xabc1234)
-    const FORMSPREE_ENDPOINT = 'YOUR_FORMSPREE_URL';
+
+    // 5. 스크롤 페이드인 애니메이션 (요소가 화면에 보일 때 .visible 추가)
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver(
+        (entries, observer) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.08, rootMargin: '0px 0px -30px 0px' }
+      );
+      revealElements.forEach((el) => revealObserver.observe(el));
+    } else {
+      revealElements.forEach((el) => el.classList.add('visible'));
+    }
+
+    // 6. 전문 분야 (ACT · 게슈탈트 · IFS) 탭 전환
+    const approachTabs = document.querySelectorAll('.approach-tab');
+    const tabPanels = document.querySelectorAll('.tab-panel');
+
+    approachTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const target = tab.getAttribute('data-tab');
+
+        approachTabs.forEach((btn) => {
+          const isActive = btn === tab;
+          btn.setAttribute('aria-selected', isActive ? 'true' : 'false');
+          btn.className = isActive
+            ? 'approach-tab px-5 py-3 rounded-full text-sm sm:text-base font-medium transition-all bg-sage-deep text-ivory shadow-sm'
+            : 'approach-tab px-5 py-3 rounded-full text-sm sm:text-base font-medium transition-all bg-white text-charcoal-soft border border-sand hover:border-sage-deep/40';
+        });
+
+        tabPanels.forEach((panel) => {
+          if (panel.id === `panel-${target}`) {
+            panel.classList.remove('hidden');
+          } else {
+            panel.classList.add('hidden');
+          }
+        });
+      });
+    });
+
+    // 7. 상담 신청 폼 유효성 검사 및 Formspree 실제 연동
+    const FORMSPREE_ENDPOINT = 'https://formspree.io/f/mwlbpyae';
 
     const form = document.getElementById('counseling-form');
     const formError = document.getElementById('form-error');
@@ -886,7 +931,7 @@
       submitBtnText.textContent = '신청서를 전송하는 중...';
 
       try {
-        // Formspree 주소가 연결된 경우 실제로 이메일 전송
+        // Formspree 주소로 실제 이메일 전송
         if (FORMSPREE_ENDPOINT && FORMSPREE_ENDPOINT !== 'YOUR_FORMSPREE_URL') {
           const response = await fetch(FORMSPREE_ENDPOINT, {
             method: 'POST',
